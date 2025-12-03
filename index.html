@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get a Life - Life Simulation Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-menu" id="main-menu">
+        <div class="main-menu-content">
+            <h1 class="main-menu-title">🎮 Get a Life</h1>
+            <p class="main-menu-subtitle">Life Simulation Game</p>
+            <div class="player-level-display">
+                <div class="level-info">
+                    <span>Level: <span id="menu-level">1</span></span>
+                    <span>XP: <span id="menu-xp">0</span> / <span id="menu-xp-needed">100</span></span>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-bar-fill" id="menu-xp-bar"></div>
+                </div>
+            </div>
+            <div class="main-menu-buttons">
+                <button class="menu-btn play-btn" id="play-btn">▶️ Play Game</button>
+                <button class="menu-btn career-btn" id="career-dev-btn">🎓 Career Development</button>
+                <button class="menu-btn career-btn" id="career-pref-btn">🎯 Career Preferences</button>
+                <button class="menu-btn career-btn" id="quests-btn">📜 Quests & Rewards</button>
+                <button class="menu-btn career-btn" id="achievements-btn">🏆 Achievements</button>
+                <button class="menu-btn career-btn" id="redeem-btn">🎁 Redeem Code</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="career-development-screen" id="career-dev-screen">
+        <div class="career-dev-content">
+            <h1 class="career-dev-title">🎓 Career Development</h1>
+            <div class="player-level-display">
+                <div class="level-info">
+                    <span>Level: <span id="career-level">1</span></span>
+                    <span>XP: <span id="career-xp">0</span> / <span id="career-xp-needed">100</span></span>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-bar-fill" id="career-xp-bar"></div>
+                </div>
+            </div>
+            <p class="career-dev-description">Gain XP by playing the game to unlock new custom career paths!</p>
+            <div class="careers-grid" id="careers-grid"></div>
+            <button class="back-btn" id="career-back-btn">← Back to Menu</button>
+        </div>
+    </div>
+
+    <div class="career-development-screen" id="career-pref-screen">
+        <div class="career-dev-content">
+            <h1 class="career-dev-title">🎯 Career Preferences</h1>
+            <p class="career-dev-description">Select a preferred career path to increase your chances of getting that job! (Only unlocked careers available)</p>
+            <div class="careers-grid" id="career-pref-grid"></div>
+            <button class="back-btn" id="career-pref-back-btn">← Back to Menu</button>
+        </div>
+    </div>
+
+    <div class="career-development-screen" id="quests-screen">
+        <div class="career-dev-content">
+            <h1 class="career-dev-title">📜 Quests & Rewards</h1>
+            <div class="quests-container">
+                <div class="quest-section">
+                    <h2 class="quest-section-title">📅 Daily Quests</h2>
+                    <div id="daily-quests" class="quests-list"></div>
+                </div>
+                <div class="quest-section">
+                    <h2 class="quest-section-title">📆 Weekly Quests</h2>
+                    <div id="weekly-quests" class="quests-list"></div>
+                </div>
+                <div class="quest-section">
+                    <h2 class="quest-section-title">📊 Monthly Quests</h2>
+                    <div id="monthly-quests" class="quests-list"></div>
+                </div>
+            </div>
+            <div class="quest-points-display">
+                <h3>🏆 Quest Points: <span id="quest-points">0</span></h3>
+                <p>Use Quest Points to unlock special careers!</p>
+            </div>
+            <button class="back-btn" id="quests-back-btn">← Back to Menu</button>
+        </div>
+    </div>
+
+    <div class="career-development-screen" id="redeem-screen">
+        <div class="career-dev-content">
+            <h1 class="career-dev-title">🎁 Redeem Code</h1>
+            <p class="career-dev-description">Enter a special code to unlock exclusive content!</p>
+            <div class="redeem-input-container">
+                <input type="text" id="redeem-input" class="redeem-input" placeholder="Enter code here..." />
+                <button class="redeem-submit-btn" id="redeem-submit">Redeem</button>
+            </div>
+            <div id="redeem-message" class="redeem-message"></div>
+            <div class="redeemed-codes" id="redeemed-codes"></div>
+            <button class="back-btn" id="redeem-back-btn">← Back to Menu</button>
+        </div>
+    </div>
+
+    <div class="career-development-screen" id="achievements-screen">
+        <div class="career-dev-content">
+            <h1 class="career-dev-title">🏆 Achievements</h1>
+            <p class="career-dev-description">Unlock achievements by reaching career milestones! Each achievement grants a special power-up item.</p>
+            <div class="achievements-stats">
+                <div class="achievement-stat">
+                    <span>Achievements Unlocked:</span>
+                    <span id="achievements-count">0 / 17</span>
+                </div>
+            </div>
+            <div class="achievements-grid" id="achievements-grid"></div>
+            <button class="back-btn" id="achievements-back-btn">← Back to Menu</button>
+        </div>
+    </div>
+
+    <div class="settings-button" id="settings-btn">⚙️</div>
+    <div class="main-menu-button" id="main-menu-btn">🏠 Menu</div>
+    <div class="undevelop-button" id="undevelop-btn" style="display: none;">🔓 UNDEVELOP</div>
+
+    <div class="survival-alert" id="survival-alert">
+        <div class="survival-alert-content">
+            <div class="survival-alert-icon">⚠️</div>
+            <div class="survival-alert-text" id="survival-alert-text">Car Accident!</div>
+            <div class="survival-alert-timer" id="survival-alert-timer">5</div>
+        </div>
+    </div>
+
+    <div class="minigame-overlay" id="minigame-overlay">
+        <div class="minigame-container">
+            <h2 class="minigame-title" id="minigame-title">Survive!</h2>
+            <div class="minigame-area" id="minigame-area"></div>
+            <div class="minigame-timer" id="minigame-timer">Time: 10s</div>
+        </div>
+    </div>
+
+    <div class="game-over-screen" id="game-over-screen">
+        <div class="game-end-content">
+            <h1 class="game-end-title">💀 Game Over</h1>
+            <div class="game-end-stats" id="game-over-stats"></div>
+            <button class="game-end-button" id="game-over-restart">Play Again</button>
+        </div>
+    </div>
+
+    <div class="win-screen" id="win-screen">
+        <div class="game-end-content">
+            <h1 class="game-end-title">🎉 Congratulations!</h1>
+            <div class="game-end-subtitle">You lived a full life!</div>
+            <div class="game-end-stats" id="win-stats"></div>
+            <button class="game-end-button" id="win-restart">Play Again</button>
+        </div>
+    </div>
+
+    <div class="settings-modal" id="settings-modal">
+        <div class="settings-content">
+            <h2>Settings</h2>
+            <div class="setting-item">
+                <label>Night Mode:</label>
+                <select id="night-mode-select">
+                    <option value="off">Off (Light Mode)</option>
+                    <option value="on">On (Dark Mode)</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>Background Theme:</label>
+                <select id="theme-select">
+                    <option value="default">Default (Purple)</option>
+                    <option value="sunset">Sunset</option>
+                    <option value="night">Night Mode</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="forest">Forest</option>
+                    <option value="dawn">Dawn</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>Game Theme:</label>
+                <select id="game-theme-select">
+                    <option value="default">Default (Purple)</option>
+                    <option value="blue">Blue</option>
+                    <option value="green">Green</option>
+                    <option value="orange">Orange</option>
+                    <option value="red">Red</option>
+                    <option value="pink">Pink</option>
+                </select>
+            </div>
+            <button class="close-settings" id="close-settings">Close</button>
+        </div>
+    </div>
+
+    <div class="difficulty-modal" id="chicken-modal">
+        <div class="difficulty-content">
+            <h2>🐔 Chicken Mode 🐔</h2>
+            <p class="difficulty-subtitle">Do you want to live life as a chicken?</p>
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn" data-chicken="yes">
+                    <div class="difficulty-name">🐔 Yes, Be a Chicken!</div>
+                    <div class="difficulty-desc">Experience life from a chicken's perspective</div>
+                </button>
+                <button class="difficulty-btn" data-chicken="no">
+                    <div class="difficulty-name">👤 No, Be a Human</div>
+                    <div class="difficulty-desc">Live a normal human life</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="difficulty-modal" id="difficulty-modal">
+        <div class="difficulty-content">
+            <h2>Select Difficulty</h2>
+            <p class="difficulty-subtitle">Choose your challenge level</p>
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn" data-difficulty="easy">
+                    <div class="difficulty-name">😊 Easy</div>
+                    <div class="difficulty-desc">Forgiving gameplay, gentle challenges</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="normal">
+                    <div class="difficulty-name">⚖️ Normal</div>
+                    <div class="difficulty-desc">Balanced experience</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="hard">
+                    <div class="difficulty-name">💪 Hard</div>
+                    <div class="difficulty-desc">Challenging, requires strategy</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="extreme">
+                    <div class="difficulty-name">🔥 Extreme</div>
+                    <div class="difficulty-desc">Death comes fast, brutal challenges</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="impossible">
+                    <div class="difficulty-name">💀 IMPOSSIBLE</div>
+                    <div class="difficulty-desc">Survival mode with minigames and boredom death</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <header>
+            <h1>🎮 Get a Life</h1>
+            <p class="tagline">Make decisions from birth to death <span id="secret-egg" style="opacity: 0.02; cursor: pointer; user-select: none;">🐔</span></p>
+        </header>
+
+        <div class="stats-panel">
+            <div class="stat">
+                <span class="stat-label">Age:</span>
+                <span id="age" class="stat-value">0 years</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Life Stage:</span>
+                <span id="life-stage" class="stat-value">Baby</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Money:</span>
+                <span id="money" class="stat-value">$0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Happiness:</span>
+                <span id="happiness" class="stat-value">100</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Education:</span>
+                <span id="education" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Social:</span>
+                <span id="social" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Health:</span>
+                <span id="health" class="stat-value">100</span>
+            </div>
+            <div class="stat" id="career-stat" style="display: none;">
+                <span class="stat-label">Career:</span>
+                <span id="career" class="stat-value">None</span>
+            </div>
+        </div>
+
+        <div class="progression-container">
+            <div class="progression-label">Life Progress</div>
+            <div class="progression-bar">
+                <div id="progress-fill" class="progression-fill"></div>
+            </div>
+            <div class="progression-percentage" id="progress-text">0%</div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-column">
+                <div class="powerups-section" id="powerups-section" style="display: none;">
+                    <h3>⚡ Power-Ups</h3>
+                    <div id="powerups-container"></div>
+                </div>
+
+                <div class="activities-section">
+                    <h2>Life Choices</h2>
+                    <div id="activities-container" class="activities-grid"></div>
+                </div>
+
+                <div class="shop-section">
+                    <h2>Shop - Investments</h2>
+                    <div id="shop-container" class="shop-grid"></div>
+                </div>
+            </div>
+
+            <div class="responsibilities-section">
+                <h2>Responsibilities</h2>
+                <div id="responsibilities-info" class="responsibilities-info">
+                    Make life choices to unlock responsibilities
+                </div>
+                <div id="responsibilities-container" class="responsibilities-grid"></div>
+            </div>
+        </div>
+
+        <div class="events-log">
+            <h3>Recent Events</h3>
+            <div id="events-list"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
